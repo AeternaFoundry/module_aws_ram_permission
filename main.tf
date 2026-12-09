@@ -6,5 +6,12 @@ resource "aws_ram_permission" "ram_permissions" {
   resource_type   = each.value.resource_type
   region          = each.value.region
   tags            = each.value.tags
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      delete = timeouts.value.delete
+    }
+  }
 }
 

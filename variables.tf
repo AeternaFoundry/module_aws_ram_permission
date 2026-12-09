@@ -8,6 +8,8 @@ Required:
 Optional:
     - region
     - tags
+    - timeouts (block):
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -16,6 +18,9 @@ EOT
     resource_type   = string
     region          = optional(string)
     tags            = optional(map(string))
+    timeouts = optional(object({
+      delete = optional(string)
+    }))
   }))
 }
 
